@@ -1,0 +1,28 @@
+.contenedor {
+  max-width: 480px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  text-align: left;
+}
+
+.lista {
+  list-style: none;
+  padding: 0;
+}
+
+.producto {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #8884;
+}
+
+.producto-nombre {
+  flex: 1;
+}
+
+button {
+  cursor: pointer;
+  padding: 0.4rem 0.9rem;
+}
