@@ -14,7 +14,7 @@ Proyecto de la asignatura **Programación de Componentes**. Incluye tres ejercic
 | Carpeta | Contenido |
 |---|---|
 | `carrito-productos/` | Ejercicio 1 por separado: carrito con estilos básicos. |
-| `formulario-firebase/` | **Versión final.** Ejercicios 1, 2 y 3 juntos: login, formulario y carrito, con Bootstrap. |
+| `formulario-firebase/` | Ejercicios 1, 2 y 3 juntos: login, formulario y carrito, con Bootstrap. |
 | `apk/` | APK generado con Cordova: `app-release-firmado.apk` (firmado) y `app-debug.apk`. |
 
 ## Tecnologías
