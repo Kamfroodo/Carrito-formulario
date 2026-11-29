@@ -37,3 +37,17 @@ Proyecto de la asignatura **Programación de Componentes**. Incluye tres ejercic
 - Navegación entre las pantallas **Formulario** y **Carrito**.
 - Exportación a APK con Cordova, firmado con un keystore propio.
 - **Pendiente:** Firebase Storage. Requiere el plan Blaze de Firebase, por lo que no se activó.
+
+## Cómo ejecutarlo
+
+Requisitos: Node.js 20 o superior y npm.
+
+```bash
+cd formulario-firebase
+npm install
+npm run dev
+```
+
+Abre la dirección que muestra la terminal (normalmente `http://localhost:5173/`). Para el Ejercicio 1 por separado, usa la carpeta `carrito-productos` con los mismos comandos.
+
+Para generar la versión de producción: `npm run build` (los archivos quedan en `dist/`).

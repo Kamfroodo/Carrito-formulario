@@ -1,3 +1,4 @@
+// Pantalla de acceso: registro e inicio de sesión con Firebase Auth (correo y contraseña).
 import { useState } from 'react'
 import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from 'firebase/auth'
 import { auth } from './firebase'
@@ -7,13 +8,15 @@ function Login() {
   const [clave, setClave] = useState('')
   const [error, setError] = useState('')
 
+  // registro = true crea la cuenta; false inicia sesión.
+  // Al tener éxito, App detecta el cambio de sesión y muestra el contenido.
   const entrar = async (registro) => {
     setError('')
     try {
       if (registro) await createUserWithEmailAndPassword(auth, correo, clave)
       else await signInWithEmailAndPassword(auth, correo, clave)
     } catch (e) {
-      setError(e.code)
+      setError(e.code) // por ejemplo: auth/invalid-credential
     }
   }
 

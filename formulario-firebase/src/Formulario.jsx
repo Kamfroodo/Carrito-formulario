@@ -1,3 +1,4 @@
+// Formulario con validaciones (simple-react-validator) que guarda los datos en Firestore.
 import { useRef, useState } from 'react'
 import SimpleReactValidator from 'simple-react-validator'
 import 'simple-react-validator/dist/locale/es'
@@ -7,10 +8,11 @@ import { db, auth } from './firebase'
 const vacio = { nombre: '', correo: '', edad: '', mensaje: '' }
 
 function Formulario() {
-  const [datos, setDatos] = useState(vacio)
-  const [estado, setEstado] = useState({ tipo: '', texto: '' })
-  const [, forzarRender] = useState(0)
+  const [datos, setDatos] = useState(vacio) // valores de los campos
+  const [estado, setEstado] = useState({ tipo: '', texto: '' }) // mensaje de resultado
+  const [, forzarRender] = useState(0) // el validador lo usa para volver a dibujar el componente
 
+  // Configuración de la librería de validaciones, con los mensajes en español.
   const validador = useRef(
     new SimpleReactValidator({
       locale: 'es',
@@ -24,8 +26,10 @@ function Formulario() {
     })
   )
 
+  // Actualiza el campo que cambió, usando el atributo name del input.
   const manejarCambio = (e) => setDatos({ ...datos, [e.target.name]: e.target.value })
 
+  // Rechaza la promesa si no responde a tiempo. Firestore no da error cuando no puede conectarse.
   const conTiempo = (promesa, mensaje) =>
     Promise.race([
       promesa,
@@ -34,30 +38,33 @@ function Formulario() {
 
   const manejarEnvio = async (e) => {
     e.preventDefault()
+
+    // Si hay campos inválidos, muestra los mensajes y no guarda.
     if (!validador.current.allValid()) {
       validador.current.showMessages()
       forzarRender((n) => n + 1)
       return
     }
+
     setEstado({ tipo: 'info', texto: 'Guardando...' })
     try {
+      // Guarda el documento en la colección "formularios" junto con el id del usuario.
       await conTiempo(
         addDoc(collection(db, 'formularios'), { ...datos, uid: auth.currentUser.uid }),
         'Firestore no responde. Revisa la base de datos y sus reglas.'
       )
       setEstado({ tipo: 'success', texto: 'Datos guardados correctamente.' })
       setDatos(vacio)
-      e.target.reset()
       validador.current.hideMessages()
     } catch (error) {
       setEstado({ tipo: 'danger', texto: 'Error al guardar: ' + error.message })
     }
   }
 
-  const v = validador.current
+  // Muestra el mensaje de error de un campo (si existe) con el estilo de Bootstrap.
   const error = (campo, valor, reglas) => {
-    const m = v.message(campo, valor, reglas)
-    return m ? <div className="text-danger small mt-1">{m.props.children}</div> : null
+    const mensaje = validador.current.message(campo, valor, reglas)
+    return mensaje ? <div className="text-danger small mt-1">{mensaje.props.children}</div> : null
   }
 
   return (

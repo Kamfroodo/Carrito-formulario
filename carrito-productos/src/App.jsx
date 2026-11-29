@@ -1,3 +1,4 @@
+// Componente raíz: muestra la lista de productos con su carrito.
 import ListaProductos from './ListaProductos'
 import './App.css'
 

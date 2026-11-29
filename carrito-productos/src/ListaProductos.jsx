@@ -5,6 +5,7 @@ import Producto from './Producto'
 class ListaProductos extends Component {
   constructor(props) {
     super(props)
+    // Arreglo de productos disponibles
     this.productos = [
       { id: 1, nombre: 'Laptop', precio: 899.99 },
       { id: 2, nombre: 'Mouse', precio: 19.5 },
@@ -12,9 +13,11 @@ class ListaProductos extends Component {
       { id: 4, nombre: 'Monitor', precio: 210.75 },
       { id: 5, nombre: 'Audífonos', precio: 59.9 },
     ]
+    // Estado del carrito: productos agregados hasta ahora
     this.state = { carrito: [] }
   }
 
+  // Callback que recibe el hijo (onAgregar): agrega el producto al carrito con setState
   agregarAlCarrito = (producto) => {
     this.setState((estado) => ({ carrito: [...estado.carrito, producto] }))
   }
